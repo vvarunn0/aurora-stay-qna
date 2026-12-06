@@ -22,6 +22,19 @@ st.set_page_config(
 
 
 # ---------------------------------------------------------
+# Display helper
+# ---------------------------------------------------------
+
+def show_text(text):
+    """
+    Display text with st.write, escaping "$" first.
+    Streamlit treats text between two "$" signs as a LaTeX math formula, which would turn
+    "$50 per night ... $150" into "50 per night ... 150" in a code-style font.
+    """
+    st.write(text.replace("$", "\\$"))
+
+
+# ---------------------------------------------------------
 # Sidebar  -  Model parameters
 # ---------------------------------------------------------
 
@@ -125,18 +138,18 @@ if st.button("Submit", type="primary"):
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+                            show_text(chunk)
 
             else:
                 st.error(
